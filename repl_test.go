@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"testing"
+	"reflect"
+)
 
 func TestCleanInput(t *testing.T) {
 	cases := []struct {
@@ -11,23 +14,18 @@ func TestCleanInput(t *testing.T) {
 			input: "      hello    world     ",
 			expected: []string{"hello", "world"},
 		},
+		{
+			input: "Charmander  Bulbasaur     PIKACHU",
+			expected: []string{"charmander", "bulbasaur", "pikachu"},
+		},
 
 	}
-	for _, c := range cases {
+
+	for i, c := range cases {
 		actual := cleanInput(c.input)
-
-		if len(actual) != len(c.expected) {
-			t.Errorf("incorrect length")
-			continue
-		}
-		for i := range actual {
-			word := actual[i]
-			expectedWord := c.expected[i]
-
-			if word != expectedWord {
-				t.Errorf("words did not match")
-				t.Fail()
-			}
+		
+		if !reflect.DeepEqual(c.expected, actual) {
+			t.Errorf("test %d: expected: %v, got: %v", i+1, c.expected, actual)
 		}
 	}
 }
