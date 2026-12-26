@@ -1,8 +1,32 @@
 package main
 
+type cliCommand struct {
+	name			string
+	description		string
+	callback		func(*config) error
+}
 
-import "fmt"
+type config struct {
+	registry	map[string]cliCommand
+}
+
 
 func main() {
-	fmt.Println("Hello, World!")	
+
+	var commands = map[string]cliCommand{
+		"exit" : {
+			name:			"exit",
+			description:	"Exit the Pokedex",
+			callback:		commandExit,
+		},
+		"help" : {
+			name:			"help",
+			description:	"Displays a help message",
+			callback:		commandHelp,
+		},
+	}
+
+	var cfg = config{registry: commands}
+
+	startRepl(&cfg)
 }
