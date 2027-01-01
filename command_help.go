@@ -5,6 +5,9 @@ import (
 )
 
 func commandHelp(cfg *config) error {
-	fmt.Println("Welcome to the Pokedex!\n" + "Usage:\n\n" + "help: Displays a help message\n" + "exit: Exit the Pokedex")
+	fmt.Printf("Usage:\n\n")
+	for _, value := range cfg.registry {
+		fmt.Printf("%v: %v\n", value.name, value.description)
+	}
 	return nil
 }

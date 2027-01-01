@@ -1,5 +1,7 @@
 package main
 
+// import "fmt"
+
 type cliCommand struct {
 	name			string
 	description		string
@@ -8,6 +10,8 @@ type cliCommand struct {
 
 type config struct {
 	registry	map[string]cliCommand
+	nextLoc		*string
+	prevLoc		*string
 }
 
 
@@ -24,9 +28,23 @@ func main() {
 			description:	"Displays a help message",
 			callback:		commandHelp,
 		},
+		"map" : {
+			name: "map",
+			description: "Displays the list of locations",
+			callback: commandMap,
+		},
+		"mapb" : {
+			name:	"map",
+			description: "Displays the previous list of locations",
+			callback: commandMapb,
+		},
 	}
 
-	var cfg = config{registry: commands}
+	var cfg = config{
+		registry: commands,
+		nextLoc: nil,
+		prevLoc: nil,
+	}
 
-	startRepl(&cfg)
+	 startRepl(&cfg)
 }
